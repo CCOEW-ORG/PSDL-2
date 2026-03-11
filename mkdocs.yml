@@ -1,0 +1,43 @@
+site_url: https://ccoew-org.github.io/PSDL-2/  
+site_name: Flutter Reference Manual
+site_description: A student reference manual for Android development using Flutter
+site_author: Flutter Development Course
+
+theme:
+  name: readthedocs
+  palette:
+    primary: indigo
+    accent: blue
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Project Structure: 01_project_structure.md
+  - Widgets: 02_widgets.md
+  - Text & Styling: 03_text_and_styling.md
+  - Layout: 04_layout.md
+  - User Input: 05_user_input.md
+  - Navigation: 06_navigation.md
+  - Theming: 07_theming.md
+  - Firebase Setup: 08_firebase.md
