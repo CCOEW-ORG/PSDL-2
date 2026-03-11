@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="Flutter Development Course" /><link rel="canonical" href="https://ccoew-org.github.io/PSDL-2/08_firebase/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Firebase Setup - Flutter Reference Manual</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Firebase Setup";
+        var mkdocs_page_input_path = "08_firebase.md";
+        var mkdocs_page_url = "/PSDL-2/08_firebase/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Flutter Reference Manual
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../01_project_structure/">Project Structure</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../02_widgets/">Widgets</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../03_text_and_styling/">Text & Styling</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../04_layout/">Layout</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../05_user_input/">User Input</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../06_navigation/">Navigation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../07_theming/">Theming</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Firebase Setup</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#part-a-create-a-firebase-project">Part A: Create a Firebase Project</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-1-open-firebase-console">Step 1: Open Firebase Console</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-2-enter-a-project-name">Step 2: Enter a Project Name</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-3-google-analytics-optional">Step 3: Google Analytics (Optional)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#part-b-add-an-android-app-to-the-firebase-project">Part B: Add an Android App to the Firebase Project</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-4-register-your-android-app">Step 4: Register Your Android App</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-5-download-google-servicesjson">Step 5: Download google-services.json</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#part-c-configure-gradle">Part C: Configure Gradle</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-6-edit-androidbuildgradlekts-project-level">Step 6: Edit android/build.gradle.kts (Project-level)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-7-edit-androidappbuildgradlekts-app-level">Step 7: Edit android/app/build.gradle.kts (App-level)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#part-d-add-flutterfire-packages">Part D: Add FlutterFire Packages</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-8-add-dependencies-to-pubspecyaml">Step 8: Add Dependencies to pubspec.yaml</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#part-e-initialize-firebase-in-maindart">Part E: Initialize Firebase in main.dart</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-9-modify-maindart">Step 9: Modify main.dart</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#part-f-using-the-flutterfire-cli-recommended">Part F: Using the FlutterFire CLI (Recommended)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#run-in-your-project-directory">Run in Your Project Directory</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#clean-and-rebuild">Clean and Rebuild</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#common-errors-and-fixes">Common Errors and Fixes</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Flutter Reference Manual</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Firebase Setup</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="firebase-setup">Firebase Setup<a class="headerlink" href="#firebase-setup" title="Permanent link">&para;</a></h1>
+<p>Firebase is Google's mobile platform that provides backend services such as a real-time database, authentication, cloud storage, and hosting. Integrating Firebase into Flutter gives your app a production-ready backend without building a server yourself.</p>
+<div class="admonition info">
+<p class="admonition-title">Recommended: Use the FlutterFire CLI</p>
+<p>The modern, officially recommended way to set up Firebase in Flutter is using the <strong>FlutterFire CLI</strong>. It automates the configuration steps and eliminates common manual errors. This guide covers both the manual approach (for understanding) and the CLI approach (for practice).</p>
+</div>
+<hr />
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>Before starting, ensure you have:</p>
+<ul>
+<li>A Google account</li>
+<li>Flutter SDK installed and working (<code>flutter doctor</code> passes)</li>
+<li>The <code>firebase</code> CLI installed: <code>npm install -g firebase-tools</code></li>
+<li>The <code>flutterfire</code> CLI installed: <code>dart pub global activate flutterfire_cli</code></li>
+</ul>
+<hr />
+<h2 id="part-a-create-a-firebase-project">Part A: Create a Firebase Project<a class="headerlink" href="#part-a-create-a-firebase-project" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-open-firebase-console">Step 1: Open Firebase Console<a class="headerlink" href="#step-1-open-firebase-console" title="Permanent link">&para;</a></h3>
+<p>Go to <a href="https://console.firebase.google.com/">https://console.firebase.google.com/</a> and click <strong>"Create a project"</strong>.</p>
+<h3 id="step-2-enter-a-project-name">Step 2: Enter a Project Name<a class="headerlink" href="#step-2-enter-a-project-name" title="Permanent link">&para;</a></h3>
+<p>Enter a project name (for example: <code>FlutterApp</code>), then click <strong>Continue</strong>.</p>
+<h3 id="step-3-google-analytics-optional">Step 3: Google Analytics (Optional)<a class="headerlink" href="#step-3-google-analytics-optional" title="Permanent link">&para;</a></h3>
+<p>You can disable Google Analytics for college projects — it is not required for basic Firebase usage. Click <strong>Create project</strong> and wait for the project to be provisioned.</p>
+<hr />
+<h2 id="part-b-add-an-android-app-to-the-firebase-project">Part B: Add an Android App to the Firebase Project<a class="headerlink" href="#part-b-add-an-android-app-to-the-firebase-project" title="Permanent link">&para;</a></h2>
+<h3 id="step-4-register-your-android-app">Step 4: Register Your Android App<a class="headerlink" href="#step-4-register-your-android-app" title="Permanent link">&para;</a></h3>
+<p>From the Firebase project overview, click the <strong>Android icon</strong> (the robot) to add an Android app.</p>
+<p>You will be asked for your <strong>Android package name</strong>. This must exactly match the <code>namespace</code> in your Flutter project's <code>android/app/build.gradle.kts</code> file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// android/app/build.gradle.kts</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">android</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">namespace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example.flutter_app&quot;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="c1">// ...</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>Copy this value and paste it into the Firebase "Android package name" field. Click <strong>Register app</strong>.</p>
+<h3 id="step-5-download-google-servicesjson">Step 5: Download <code>google-services.json</code><a class="headerlink" href="#step-5-download-google-servicesjson" title="Permanent link">&para;</a></h3>
+<p>Firebase will generate a configuration file called <code>google-services.json</code>. Download it and place it in <strong>exactly</strong> this location in your Flutter project:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>YourFlutterProject/
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>└── android/
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    └── app/
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        └── google-services.json    ← here
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Do not place it in the wrong folder</p>
+<p><code>google-services.json</code> belongs in the <code>android/app/</code> directory, <strong>not</strong> the root of the project and <strong>not</strong> in the <code>android/</code> directory. Placing it in the wrong location is one of the most common setup mistakes.</p>
+</div>
+<hr />
+<h2 id="part-c-configure-gradle">Part C: Configure Gradle<a class="headerlink" href="#part-c-configure-gradle" title="Permanent link">&para;</a></h2>
+<p>Flutter projects using Gradle with Kotlin DSL (<code>.kts</code> files) require the Google Services plugin to be registered in two Gradle files.</p>
+<h3 id="step-6-edit-androidbuildgradlekts-project-level">Step 6: Edit <code>android/build.gradle.kts</code> (Project-level)<a class="headerlink" href="#step-6-edit-androidbuildgradlekts-project-level" title="Permanent link">&para;</a></h3>
+<p>Add the Google Services plugin to the <code>plugins</code> block:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// android/build.gradle.kts</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="c1">// ... existing plugins ...</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;com.google.gms.google-services&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">&quot;4.4.2&quot;</span><span class="w"> </span><span class="n">apply</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="step-7-edit-androidappbuildgradlekts-app-level">Step 7: Edit <code>android/app/build.gradle.kts</code> (App-level)<a class="headerlink" href="#step-7-edit-androidappbuildgradlekts-app-level" title="Permanent link">&para;</a></h3>
+<p>Apply the plugin in the <code>plugins</code> block of the app module:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">// android/app/build.gradle.kts</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;com.android.application&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;org.jetbrains.kotlin.android&quot;</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;com.google.gms.google-services&quot;</span><span class="p">)</span><span class="w">   </span><span class="c1">// ← add this line</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="part-d-add-flutterfire-packages">Part D: Add FlutterFire Packages<a class="headerlink" href="#part-d-add-flutterfire-packages" title="Permanent link">&para;</a></h2>
+<h3 id="step-8-add-dependencies-to-pubspecyaml">Step 8: Add Dependencies to <code>pubspec.yaml</code><a class="headerlink" href="#step-8-add-dependencies-to-pubspecyaml" title="Permanent link">&para;</a></h3>
+<p>At minimum, you need <code>firebase_core</code>. Add any other Firebase services you plan to use:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">dependencies</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">flutter</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">sdk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">flutter</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">firebase_core</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^3.6.0</span><span class="w">          </span><span class="c1"># Always required</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">cloud_firestore</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^5.4.0</span><span class="w">        </span><span class="c1"># If using Firestore</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">firebase_auth</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^5.3.0</span><span class="w">          </span><span class="c1"># If using Authentication</span>
+</code></pre></div>
+<p>Then run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>flutter<span class="w"> </span>pub<span class="w"> </span>get
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Check pub.dev for latest versions</p>
+<p>Always check <a href="https://pub.dev">pub.dev</a> for the latest stable version of each package rather than copying version numbers from documentation, as they may be outdated.</p>
+</div>
+<hr />
+<h2 id="part-e-initialize-firebase-in-maindart">Part E: Initialize Firebase in <code>main.dart</code><a class="headerlink" href="#part-e-initialize-firebase-in-maindart" title="Permanent link">&para;</a></h2>
+<h3 id="step-9-modify-maindart">Step 9: Modify <code>main.dart</code><a class="headerlink" href="#step-9-modify-maindart" title="Permanent link">&para;</a></h3>
+<p>Firebase must be initialized <strong>before</strong> <code>runApp()</code> is called. This requires making <code>main()</code> asynchronous.</p>
+<p>The modern approach uses <code>DefaultFirebaseOptions</code> generated by the FlutterFire CLI (see Part F). If you configured Firebase manually, you can call <code>Firebase.initializeApp()</code> with platform-specific options or rely on the <code>google-services.json</code> file on Android:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">import</span><span class="w"> </span><span class="s1">&#39;package:flutter/material.dart&#39;</span><span class="p">;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">import</span><span class="w"> </span><span class="s1">&#39;package:firebase_core/firebase_core.dart&#39;</span><span class="p">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">import</span><span class="w"> </span><span class="s1">&#39;firebase_options.dart&#39;</span><span class="p">;</span><span class="w">   </span><span class="c1">// Generated by FlutterFire CLI</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="c1">// Required before any Flutter plugin initialization</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="n">WidgetsFlutterBinding</span><span class="p">.</span><span class="n">ensureInitialized</span><span class="p">();</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">  </span><span class="c1">// Initialize Firebase with generated options</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">Firebase</span><span class="p">.</span><span class="n">initializeApp</span><span class="p">(</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="nl">options:</span><span class="w"> </span><span class="n">DefaultFirebaseOptions</span><span class="p">.</span><span class="n">currentPlatform</span><span class="p">,</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">  </span><span class="n">runApp</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">MyApp</span><span class="p">());</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="p">}</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="kd">class</span><span class="w"> </span><span class="nc">MyApp</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">StatelessWidget</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">MyApp</span><span class="p">({</span><span class="k">super</span><span class="p">.</span><span class="n">key</span><span class="p">});</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="w">  </span><span class="nd">@override</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">MaterialApp</span><span class="p">(</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">      </span><span class="nl">title:</span><span class="w"> </span><span class="s1">&#39;Flutter Firebase App&#39;</span><span class="p">,</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">      </span><span class="nl">theme:</span><span class="w"> </span><span class="n">ThemeData</span><span class="p">(</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">        </span><span class="nl">colorScheme:</span><span class="w"> </span><span class="n">ColorScheme</span><span class="p">.</span><span class="n">fromSeed</span><span class="p">(</span><span class="nl">seedColor:</span><span class="w"> </span><span class="n">Colors</span><span class="p">.</span><span class="n">indigo</span><span class="p">),</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="w">        </span><span class="nl">useMaterial3:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">      </span><span class="nl">home:</span><span class="w"> </span><span class="n">Scaffold</span><span class="p">(</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">        </span><span class="nl">appBar:</span><span class="w"> </span><span class="n">AppBar</span><span class="p">(</span><span class="nl">title:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;Firebase Connected&#39;</span><span class="p">)),</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">        </span><span class="nl">body:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Center</span><span class="p">(</span><span class="nl">child:</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">&#39;App is running!&#39;</span><span class="p">)),</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">      </span><span class="p">),</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32" href="#__codelineno-6-32"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33" href="#__codelineno-6-33"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34" href="#__codelineno-6-34"></a><span class="p">}</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"><code>WidgetsFlutterBinding.ensureInitialized()</code> is mandatory</p>
+<p>Because <code>main()</code> is now <code>async</code>, you must call <code>WidgetsFlutterBinding.ensureInitialized()</code> as the very first line. Without it, Flutter will throw an error when you try to call any native plugin (including Firebase) before the engine is fully ready.</p>
+</div>
+<hr />
+<h2 id="part-f-using-the-flutterfire-cli-recommended">Part F: Using the FlutterFire CLI (Recommended)<a class="headerlink" href="#part-f-using-the-flutterfire-cli-recommended" title="Permanent link">&para;</a></h2>
+<p>The FlutterFire CLI automates Steps 4–9 entirely. It generates the <code>firebase_options.dart</code> file that contains the correct configuration for each platform (Android, iOS, Web) without any manual copying.</p>
+<h3 id="run-in-your-project-directory">Run in Your Project Directory<a class="headerlink" href="#run-in-your-project-directory" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Log in to Firebase (one-time)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>firebase<span class="w"> </span>login
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Configure your Flutter project</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>flutterfire<span class="w"> </span>configure
+</code></pre></div>
+<p><code>flutterfire configure</code> will:</p>
+<ol>
+<li>Ask you to select your Firebase project</li>
+<li>Ask which platforms to support (select Android)</li>
+<li>Automatically register your app with Firebase</li>
+<li>Download and place <code>google-services.json</code> correctly</li>
+<li>Generate <code>lib/firebase_options.dart</code></li>
+</ol>
+<p>After this, your <code>main.dart</code> only needs to import and use <code>DefaultFirebaseOptions</code> as shown in Step 9.</p>
+<h3 id="clean-and-rebuild">Clean and Rebuild<a class="headerlink" href="#clean-and-rebuild" title="Permanent link">&para;</a></h3>
+<p>After any Firebase configuration change, always clean and rebuild:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>flutter<span class="w"> </span>clean
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>flutter<span class="w"> </span>pub<span class="w"> </span>get
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>flutter<span class="w"> </span>run
+</code></pre></div>
+<hr />
+<h2 id="common-errors-and-fixes">Common Errors and Fixes<a class="headerlink" href="#common-errors-and-fixes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Likely Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No Firebase App '[DEFAULT]'</code></td>
+<td><code>Firebase.initializeApp()</code> was not called</td>
+<td>Add the initialization to <code>main()</code></td>
+</tr>
+<tr>
+<td><code>google-services.json not found</code></td>
+<td>File placed in wrong directory</td>
+<td>Move it to <code>android/app/</code></td>
+</tr>
+<tr>
+<td><code>Package name mismatch</code></td>
+<td>Namespace in Gradle doesn't match Firebase registration</td>
+<td>Copy the exact namespace from <code>build.gradle.kts</code></td>
+</tr>
+<tr>
+<td><code>MissingPluginException</code></td>
+<td><code>flutter pub get</code> not run after adding packages</td>
+<td>Run <code>flutter clean &amp;&amp; flutter pub get</code></td>
+</tr>
+<tr>
+<td>Gradle sync fails</td>
+<td>Wrong plugin version in <code>build.gradle.kts</code></td>
+<td>Check <a href="https://developers.google.com/android/guides/google-services-plugin">Google Services plugin release notes</a> for the latest version</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../07_theming/" class="btn btn-neutral float-left" title="Theming"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../07_theming/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
